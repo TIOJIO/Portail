@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>GeoTasks</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>GeoTasks - Vectorive</h1>
+
+  <section>
+    <h2>Connexion SSO</h2>
+    <button onclick="redirectLogin()">Se connecter avec Authentik</button>
+  </section>
+
+  <section>
+    <h2>Token</h2>
+    <textarea id="token" placeholder="Colle ton token ici"></textarea>
+    <button onclick="loadProjects()">Charger mes projets</button>
+  </section>
+
+  <section>
+    <h2>Créer un projet</h2>
+    <input id="projectName" placeholder="Nom du projet" />
+    <input id="projectDesc" placeholder="Description" />
+    <button onclick="createProject()">Créer</button>
+  </section>
+
+  <section>
+    <h2>Mes projets</h2>
+    <ul id="projects"></ul>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
