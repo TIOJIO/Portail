@@ -3,9 +3,18 @@ from sqlalchemy.orm import Session
 from .database import SessionLocal
 from .security import verify_token
 from . import crud, schemas
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="GeoTasks API", version="1.0")
 
+# Autoriser ton frontend
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:8080"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 def get_db():
     db = SessionLocal()

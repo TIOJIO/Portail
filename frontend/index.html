@@ -2,34 +2,38 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <title>GeoTasks</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <link rel="stylesheet" href="style.css">
+  <title>GeoTasks - Frontend</title>
 </head>
+
 <body>
-  <h1>GeoTasks - Vectorive</h1>
 
-  <section>
-    <h2>Connexion SSO</h2>
-    <button onclick="redirectLogin()">Se connecter avec Authentik</button>
-  </section>
+  <h1>GeoTasks - Dashboard</h1>
 
-  <section>
-    <h2>Token</h2>
-    <textarea id="token" placeholder="Colle ton token ici"></textarea>
+  <div class="card">
+    <h2>Authentification</h2>
+
+    <button onclick="loginWithAuthentik()">Se connecter avec Authentik</button>
+    <button onclick="logout()">Se déconnecter</button>
+
+    <p class="status" id="authStatus">Statut : Non connecté</p>
+
+    <div class="token-box" id="tokenBox" style="display:none;"></div>
+  </div>
+
+  <div class="card">
+    <h2>Projets</h2>
+
     <button onclick="loadProjects()">Charger mes projets</button>
-  </section>
 
-  <section>
-    <h2>Créer un projet</h2>
-    <input id="projectName" placeholder="Nom du projet" />
-    <input id="projectDesc" placeholder="Description" />
-    <button onclick="createProject()">Créer</button>
-  </section>
+    <br><br>
 
-  <section>
-    <h2>Mes projets</h2>
-    <ul id="projects"></ul>
-  </section>
+    <input id="projectName" placeholder="Nom du projet"/>
+    <button onclick="createProject()">Créer un projet</button>
+
+    <ul id="projectsList"></ul>
+  </div>
 
   <script src="app.js"></script>
 </body>
